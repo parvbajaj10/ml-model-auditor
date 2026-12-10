@@ -101,7 +101,7 @@ Exit codes: `0` nothing at/above `--fail-on` (default `high`), `1` findings, `2`
 
 ## Example output
 
-The [examples/](examples) directory holds four sample model files (a malicious PyTorch pickle, a clean pickle, a safetensors file and a Keras Lambda model) and a committed [examples/sample-report.json](examples/sample-report.json) from scanning them.
+Run [examples/make_samples.py](examples/make_samples.py) to build four sample model files (a malicious PyTorch pickle, a clean pickle, a safetensors file and a Keras Lambda model), then `ml-model-auditor examples/`. A committed [examples/sample-report.json](examples/sample-report.json) shows the result (the malicious pickle is flagged by disassembly, never loaded).
 
 ## Rules
 

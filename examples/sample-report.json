@@ -2,10 +2,73 @@
   "tool": "ml-model-auditor",
   "version": "0.1.0",
   "summary": {
-    "dangerous": 0,
+    "dangerous": 2,
     "suspicious": 0,
-    "safe": 0,
+    "safe": 2,
     "error": 0
   },
-  "reports": []
+  "reports": [
+    {
+      "path": "examples/clean_scaler.pkl",
+      "format": "pickle",
+      "verdict": "safe",
+      "severity": "info",
+      "error": null,
+      "findings": []
+    },
+    {
+      "path": "examples/encoder.safetensors",
+      "format": "safetensors",
+      "verdict": "safe",
+      "severity": "info",
+      "error": null,
+      "findings": [
+        {
+          "rule": "safe-format",
+          "severity": "info",
+          "message": "safetensors: code-free tensor format",
+          "path": "examples/encoder.safetensors",
+          "member": null,
+          "detail": "",
+          "remediation": ""
+        }
+      ]
+    },
+    {
+      "path": "examples/lambda_model.keras",
+      "format": "keras",
+      "verdict": "dangerous",
+      "severity": "high",
+      "error": null,
+      "findings": [
+        {
+          "rule": "keras-lambda-layer",
+          "severity": "high",
+          "message": "Keras model contains a Lambda layer, which executes arbitrary Python on load",
+          "path": "examples/lambda_model.keras",
+          "member": null,
+          "detail": "Lambda layer bodies are marshalled code",
+          "remediation": "Replace Lambda layers with named layers, or load only from a trusted source."
+        }
+      ]
+    },
+    {
+      "path": "examples/malicious_sentiment.pt",
+      "format": "pytorch",
+      "verdict": "dangerous",
+      "severity": "critical",
+      "error": null,
+      "findings": [
+        {
+          "rule": "unsafe-global",
+          "severity": "critical",
+          "message": "pickle references a dangerous global: posix.system",
+          "path": "examples/malicious_sentiment.pt",
+          "member": "archive/data.pkl",
+          "detail": "callable from the posix module",
+          "remediation": "Re-save the model as safetensors, or load with a code-free loader; never load this file with pickle/torch.load from an untrusted source."
+        }
+      ]
+    }
+  ]
 }
