@@ -99,6 +99,10 @@ Exit codes: `0` nothing at/above `--fail-on` (default `high`), `1` findings, `2`
       files: '\.(pkl|pickle|pt|pth|bin|ckpt|npy|joblib|keras|h5)$'
 ```
 
+## Example output
+
+The [examples/](examples) directory holds four sample model files (a malicious PyTorch pickle, a clean pickle, a safetensors file and a Keras Lambda model) and a committed [examples/sample-report.json](examples/sample-report.json) from scanning them.
+
 ## Rules
 
 | Rule | Severity | Meaning |
